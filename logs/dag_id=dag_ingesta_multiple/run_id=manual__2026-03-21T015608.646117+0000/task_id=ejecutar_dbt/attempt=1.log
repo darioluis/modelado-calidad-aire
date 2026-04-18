@@ -1,0 +1,29 @@
+[2026-03-21T01:56:18.045+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dag_ingesta_multiple.ejecutar_dbt manual__2026-03-21T01:56:08.646117+00:00 [queued]>
+[2026-03-21T01:56:18.056+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dag_ingesta_multiple.ejecutar_dbt manual__2026-03-21T01:56:08.646117+00:00 [queued]>
+[2026-03-21T01:56:18.057+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2026-03-21T01:56:18.088+0000] {taskinstance.py:2191} INFO - Executing <Task(_PythonDecoratedOperator): ejecutar_dbt> on 2026-03-21 01:56:08.646117+00:00
+[2026-03-21T01:56:18.095+0000] {standard_task_runner.py:60} INFO - Started process 746 to run task
+[2026-03-21T01:56:18.102+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dag_ingesta_multiple', 'ejecutar_dbt', 'manual__2026-03-21T01:56:08.646117+00:00', '--job-id', '27', '--raw', '--subdir', 'DAGS_FOLDER/dag_ingesta_multiple.py', '--cfg-path', '/tmp/tmpt8d6dpeh']
+[2026-03-21T01:56:18.105+0000] {standard_task_runner.py:88} INFO - Job 27: Subtask ejecutar_dbt
+[2026-03-21T01:56:18.132+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.8/site-packages/***/settings.py:194 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2026-03-21T01:56:18.196+0000] {task_command.py:423} INFO - Running <TaskInstance: dag_ingesta_multiple.ejecutar_dbt manual__2026-03-21T01:56:08.646117+00:00 [running]> on host 7d6845c4d7f4
+[2026-03-21T01:56:18.611+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='dag_ingesta_multiple' AIRFLOW_CTX_TASK_ID='ejecutar_dbt' AIRFLOW_CTX_EXECUTION_DATE='2026-03-21T01:56:08.646117+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-21T01:56:08.646117+00:00'
+[2026-03-21T01:56:35.996+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/decorators/base.py", line 241, in execute
+    return_value = super().execute(context)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/dag_ingesta_multiple.py", line 54, in ejecutar_dbt
+    subprocess.run(comando, cwd=DBT_DIR, shell=True, check=True)
+  File "/usr/local/lib/python3.8/subprocess.py", line 516, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command 'dbt run && dbt test' returned non-zero exit status 1.
+[2026-03-21T01:56:36.045+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=dag_ingesta_multiple, task_id=ejecutar_dbt, execution_date=20260321T015608, start_date=20260321T015618, end_date=20260321T015636
+[2026-03-21T01:56:36.076+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 27 for task ejecutar_dbt (Command 'dbt run && dbt test' returned non-zero exit status 1.; 746)
+[2026-03-21T01:56:36.111+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-03-21T01:56:36.139+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,40 @@
+[2026-04-18T18:35:04.894+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dag_dbt_taller.ejecutar_transformaciones manual__2026-04-18T18:34:54.800786+00:00 [queued]>
+[2026-04-18T18:35:04.921+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dag_dbt_taller.ejecutar_transformaciones manual__2026-04-18T18:34:54.800786+00:00 [queued]>
+[2026-04-18T18:35:04.922+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2026-04-18T18:35:04.951+0000] {taskinstance.py:2191} INFO - Executing <Task(_PythonDecoratedOperator): ejecutar_transformaciones> on 2026-04-18 18:34:54.800786+00:00
+[2026-04-18T18:35:04.963+0000] {standard_task_runner.py:60} INFO - Started process 252 to run task
+[2026-04-18T18:35:04.974+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dag_dbt_taller', 'ejecutar_transformaciones', 'manual__2026-04-18T18:34:54.800786+00:00', '--job-id', '9', '--raw', '--subdir', 'DAGS_FOLDER/dag_dbt_taller.py', '--cfg-path', '/tmp/tmpycxs9h37']
+[2026-04-18T18:35:04.979+0000] {standard_task_runner.py:88} INFO - Job 9: Subtask ejecutar_transformaciones
+[2026-04-18T18:35:05.021+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.8/site-packages/***/settings.py:194 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2026-04-18T18:35:05.093+0000] {task_command.py:423} INFO - Running <TaskInstance: dag_dbt_taller.ejecutar_transformaciones manual__2026-04-18T18:34:54.800786+00:00 [running]> on host a1cf9f5b0ddc
+[2026-04-18T18:35:05.245+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='dag_dbt_taller' AIRFLOW_CTX_TASK_ID='ejecutar_transformaciones' AIRFLOW_CTX_EXECUTION_DATE='2026-04-18T18:34:54.800786+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-18T18:34:54.800786+00:00'
+[2026-04-18T18:35:05.247+0000] {logging_mixin.py:188} INFO - Ejecutando: dbt run en /opt/***/dbt/proyecto_unl
+[2026-04-18T18:35:14.209+0000] {logging_mixin.py:188} INFO - Éxito:
+18:35:07  Running with dbt=1.9.0-b2
+18:35:08  Registered adapter: postgres=1.8.2
+18:35:09  Found 6 models, 4 data tests, 2 seeds, 2 sources, 425 macros
+18:35:09  
+18:35:09  Concurrency: 1 threads (target='dev')
+18:35:09  
+18:35:10  1 of 6 START sql table model public.my_first_dbt_model ......................... [RUN]
+18:35:10  1 of 6 OK created sql table model public.my_first_dbt_model .................... [SELECT 2 in 0.25s]
+18:35:10  2 of 6 START sql view model public.stg_calidad_aire ............................ [RUN]
+18:35:10  2 of 6 OK created sql view model public.stg_calidad_aire ....................... [CREATE VIEW in 0.16s]
+18:35:10  3 of 6 START sql view model public.stg_clima ................................... [RUN]
+18:35:10  3 of 6 OK created sql view model public.stg_clima .............................. [CREATE VIEW in 0.16s]
+18:35:10  4 of 6 START sql view model public.my_second_dbt_model ......................... [RUN]
+18:35:11  4 of 6 OK created sql view model public.my_second_dbt_model .................... [CREATE VIEW in 0.31s]
+18:35:11  5 of 6 START sql table model public.fct_clima_y_aire ........................... [RUN]
+18:35:11  5 of 6 OK created sql table model public.fct_clima_y_aire ...................... [SELECT 4 in 0.16s]
+18:35:11  6 of 6 START sql table model public.fct_resumen_clima .......................... [RUN]
+18:35:11  6 of 6 OK created sql table model public.fct_resumen_clima ..................... [SELECT 4 in 0.21s]
+18:35:11  
+18:35:11  Finished running 3 table models, 3 view models in 0 hours 0 minutes and 1.58 seconds (1.58s).
+18:35:11  
+18:35:11  Completed successfully
+18:35:11  
+18:35:11  Done. PASS=6 WARN=0 ERROR=0 SKIP=0 TOTAL=6
+[2026-04-18T18:35:14.212+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-04-18T18:35:14.247+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dag_dbt_taller, task_id=ejecutar_transformaciones, execution_date=20260418T183454, start_date=20260418T183504, end_date=20260418T183514
+[2026-04-18T18:35:14.321+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-04-18T18:35:14.370+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
